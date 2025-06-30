@@ -1,73 +1,115 @@
-# Welcome to your Lovable project
 
-## Project info
+# Kanban Board - Gerenciador de Tarefas
 
-**URL**: https://lovable.dev/projects/c2fbf941-cd15-4ee6-ae6e-e609588eb7fa
+Um aplicativo de gerenciamento de tarefas em formato Kanban desenvolvido com React, TypeScript e Tailwind CSS.
 
-## How can I edit this code?
+## 🚀 Features
 
-There are several ways of editing your application.
+### Gerenciamento de Tarefas
+- **Criação de tarefas**: Adicione novas tarefas com título, descrição, prioridade e tags
+- **Edição completa**: Edite todos os campos de uma tarefa existente
+- **Exclusão de tarefas**: Remova tarefas que não são mais necessárias
+- **Navegação detalhada**: Visualize e edite tarefas em uma página dedicada
 
-**Use Lovable**
+### Interface Kanban
+- **Três colunas organizadas**: Pendente (vermelho), Realizando (azul), Concluída (verde)
+- **Drag & Drop**: Mova tarefas entre colunas arrastando e soltando
+- **Busca em tempo real**: Encontre tarefas rapidamente pelo título ou descrição
+- **Design responsivo**: Interface adaptável para diferentes tamanhos de tela
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/c2fbf941-cd15-4ee6-ae6e-e609588eb7fa) and start prompting.
+### Sistema de Prioridades
+- **Alta prioridade**: Marcação vermelha para tarefas urgentes
+- **Média prioridade**: Marcação amarela para tarefas normais
+- **Baixa prioridade**: Marcação verde para tarefas não urgentes
 
-Changes made via Lovable will be committed automatically to this repo.
+### Tags e Categorização
+- **Tags personalizadas**: Adicione tags para categorizar suas tarefas
+- **Visualização otimizada**: Mostra até 2 tags no card, com contador para as demais
 
-**Use your preferred IDE**
+## 💾 Persistência de Dados
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### Como Funciona
+O aplicativo utiliza **localStorage** do navegador para manter seus dados persistentes, garantindo que suas tarefas não sejam perdidas entre sessões.
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### Implementação Técnica
+```typescript
+// Hook personalizado para gerenciar localStorage
+useLocalStorage<T>(key: string, initialValue: T)
+```
 
-Follow these steps:
+### O que é Persistido
+- ✅ **Todas as tarefas criadas** - Título, descrição, prioridade, status, tags
+- ✅ **Alterações em tarefas** - Edições são salvas automaticamente
+- ✅ **Mudanças de status** - Movimentação entre colunas via drag & drop
+- ✅ **Exclusões** - Remoção de tarefas é permanente até ser recriada
 
+### Dados Iniciais
+O app vem com 4 tarefas de exemplo para demonstrar as funcionalidades:
+1. **Tablet view** (Alta prioridade - Pendente)
+2. **Audio recording in note** (Alta prioridade - Pendente)
+3. **Mobile view** (Média prioridade - Em Progresso)
+4. **Audio recording** (Baixa prioridade - Concluída)
+
+### Vantagens da Persistência Local
+- **Offline**: Funciona sem conexão com internet
+- **Privacidade**: Dados ficam apenas no seu navegador
+- **Performance**: Acesso instantâneo aos dados
+- **Simplicidade**: Não requer configuração de servidor
+
+## 🛠️ Tecnologias Utilizadas
+
+- **React 18** - Biblioteca para construção da interface
+- **TypeScript** - Tipagem estática para JavaScript
+- **Tailwind CSS** - Framework CSS utilitário
+- **Vite** - Build tool e servidor de desenvolvimento
+- **React Router DOM** - Roteamento entre páginas
+- **@hello-pangea/dnd** - Funcionalidade de drag and drop
+- **Lucide React** - Ícones modernos
+- **Shadcn/ui** - Componentes de interface reutilizáveis
+
+## 📦 Instalação e Uso
+
+### Pré-requisitos
+- Node.js & npm instalados - [instalar com nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+
+### Passos para executar
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
+# 1. Clone o repositório
 git clone <YOUR_GIT_URL>
 
-# Step 2: Navigate to the project directory.
+# 2. Navegue até o diretório
 cd <YOUR_PROJECT_NAME>
 
-# Step 3: Install the necessary dependencies.
+# 3. Instale as dependências
 npm i
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# 4. Inicie o servidor de desenvolvimento
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+## 🔗 Links Úteis
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+**URL do Projeto**: https://lovable.dev/projects/c2fbf941-cd15-4ee6-ae6e-e609588eb7fa
 
-**Use GitHub Codespaces**
+### Editando o Código
+- **Via Lovable**: Acesse o [Projeto Lovable](https://lovable.dev/projects/c2fbf941-cd15-4ee6-ae6e-e609588eb7fa)
+- **Via IDE Local**: Clone o repositório e desenvolva localmente
+- **Via GitHub**: Edite arquivos diretamente no GitHub
+- **Via Codespaces**: Use o ambiente de desenvolvimento do GitHub
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## 🚀 Deploy
 
-## What technologies are used for this project?
+Para fazer deploy da aplicação:
+1. Acesse [Lovable](https://lovable.dev/projects/c2fbf941-cd15-4ee6-ae6e-e609588eb7fa)
+2. Clique em Share → Publish
 
-This project is built with:
+## 🌐 Domínio Personalizado
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+É possível conectar um domínio personalizado:
+1. Navegue para Project > Settings > Domains
+2. Clique em Connect Domain
+3. Siga as instruções em [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
 
-## How can I deploy this project?
+---
 
-Simply open [Lovable](https://lovable.dev/projects/c2fbf941-cd15-4ee6-ae6e-e609588eb7fa) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+**Desenvolvido com ❤️ usando Lovable**
