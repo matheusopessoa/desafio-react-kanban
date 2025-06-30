@@ -70,34 +70,33 @@ const KanbanBoard: React.FC = () => {
   }));
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black p-6">
+    <div className="min-h-screen bg-gray-900 p-8">
       <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8 gap-4">
-          <h1 className="text-4xl font-bold text-white">Kanban</h1>
+        <div className="flex items-center justify-between mb-12">
+          <h1 className="text-5xl font-bold text-white">Kanban</h1>
           
-          <div className="flex flex-col sm:flex-row gap-4 sm:items-center">
+          <div className="flex items-center gap-6">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
+              <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
               <Input
                 placeholder="Buscar..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10 bg-gray-800 border-gray-700 text-white w-full sm:w-64"
+                className="pl-12 pr-4 py-3 bg-gray-800 border-gray-600 text-white w-80 rounded-xl"
               />
             </div>
             
             <Button
               onClick={() => handleAddTask('pending')}
-              className="bg-blue-600 hover:bg-blue-700 flex items-center gap-2"
+              className="bg-transparent border-none text-white hover:bg-gray-800 px-6 py-3 text-lg"
             >
-              <Plus size={20} />
               Nova atividade
             </Button>
           </div>
         </div>
 
         <DragDropContext onDragEnd={onDragEnd}>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-3 gap-8">
             {filteredColumns.map(column => (
               <KanbanColumn
                 key={column.id}

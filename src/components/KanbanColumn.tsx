@@ -11,36 +11,10 @@ interface KanbanColumnProps {
 }
 
 const KanbanColumn: React.FC<KanbanColumnProps> = ({ column, onAddTask }) => {
-  const getColumnStyle = (columnId: string) => {
-    switch (columnId) {
-      case 'pending':
-        return 'bg-gradient-to-b from-red-900/20 to-red-800/10 border-red-500/30';
-      case 'in-progress':
-        return 'bg-gradient-to-b from-blue-900/20 to-purple-800/10 border-blue-500/30';
-      case 'completed':
-        return 'bg-gradient-to-b from-green-900/20 to-teal-800/10 border-green-500/30';
-      default:
-        return 'bg-gradient-to-b from-gray-900/20 to-gray-800/10 border-gray-500/30';
-    }
-  };
-
-  const getHeaderColor = (columnId: string) => {
-    switch (columnId) {
-      case 'pending':
-        return 'text-red-400';
-      case 'in-progress':
-        return 'text-blue-400';
-      case 'completed':
-        return 'text-green-400';
-      default:
-        return 'text-gray-400';
-    }
-  };
-
   return (
-    <div className={`rounded-lg border p-4 min-h-[600px] flex flex-col ${getColumnStyle(column.id)}`}>
-      <div className="flex items-center justify-between mb-4">
-        <h2 className={`text-xl font-bold ${getHeaderColor(column.id)}`}>
+    <div className="flex flex-col">
+      <div className="flex items-center justify-between mb-6">
+        <h2 className="text-2xl font-bold text-white">
           {column.title}
         </h2>
         <button
@@ -56,7 +30,7 @@ const KanbanColumn: React.FC<KanbanColumnProps> = ({ column, onAddTask }) => {
           <div
             {...provided.droppableProps}
             ref={provided.innerRef}
-            className={`flex-1 ${snapshot.isDraggingOver ? 'bg-white/5 rounded-lg' : ''}`}
+            className={`flex-1 space-y-4 min-h-[600px] ${snapshot.isDraggingOver ? 'bg-white/5 rounded-lg p-2' : ''}`}
           >
             {column.tasks.map((task, index) => (
               <Draggable key={task.id} draggableId={task.id} index={index}>
@@ -65,7 +39,7 @@ const KanbanColumn: React.FC<KanbanColumnProps> = ({ column, onAddTask }) => {
                     ref={provided.innerRef}
                     {...provided.draggableProps}
                     {...provided.dragHandleProps}
-                    className={snapshot.isDragging ? 'rotate-3 scale-105' : ''}
+                    className={snapshot.isDragging ? 'rotate-2 scale-105' : ''}
                   >
                     <TaskCard task={task} index={index} />
                   </div>

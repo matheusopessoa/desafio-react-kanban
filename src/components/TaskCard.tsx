@@ -2,7 +2,6 @@
 import React from 'react';
 import { Task } from '@/types/task';
 import { useNavigate } from 'react-router-dom';
-import { Calendar, Tag } from 'lucide-react';
 
 interface TaskCardProps {
   task: Task;
@@ -12,29 +11,29 @@ interface TaskCardProps {
 const TaskCard: React.FC<TaskCardProps> = ({ task, index }) => {
   const navigate = useNavigate();
 
-  const getPriorityColor = (priority: string) => {
-    switch (priority) {
-      case 'High':
+  const getCardColor = (status: string) => {
+    switch (status) {
+      case 'pending':
         return 'bg-red-500';
-      case 'Medium':
-        return 'bg-yellow-500';
-      case 'Low':
+      case 'in-progress':
+        return 'bg-blue-500';
+      case 'completed':
         return 'bg-green-500';
       default:
         return 'bg-gray-500';
     }
   };
 
-  const getStatusGradient = (status: string) => {
-    switch (status) {
-      case 'pending':
-        return 'from-red-500/10 to-red-600/20 border-red-500/30';
-      case 'in-progress':
-        return 'from-blue-500/10 to-purple-600/20 border-blue-500/30';
-      case 'completed':
-        return 'from-green-500/10 to-teal-600/20 border-green-500/30';
+  const getPriorityBadgeColor = (priority: string) => {
+    switch (priority) {
+      case 'High':
+        return 'bg-red-600/20 text-red-300 border border-red-500/30';
+      case 'Medium':
+        return 'bg-yellow-600/20 text-yellow-300 border border-yellow-500/30';
+      case 'Low':
+        return 'bg-green-600/20 text-green-300 border border-green-500/30';
       default:
-        return 'from-gray-500/10 to-gray-600/20 border-gray-500/30';
+        return 'bg-gray-600/20 text-gray-300 border border-gray-500/30';
     }
   };
 
@@ -44,35 +43,37 @@ const TaskCard: React.FC<TaskCardProps> = ({ task, index }) => {
 
   return (
     <div
-      className={`bg-gradient-to-br ${getStatusGradient(task.status)} 
-        border rounded-lg p-4 mb-3 cursor-pointer hover:shadow-lg 
-        transition-all duration-200 hover:scale-[1.02] backdrop-blur-sm`}
+      className={`${getCardColor(task.status)} rounded-2xl p-6 cursor-pointer hover:shadow-lg transition-all duration-200 hover:scale-[1.02]`}
       onClick={handleCardClick}
     >
-      <div className="flex justify-between items-start mb-3">
-        <h3 className="font-semibold text-white text-lg leading-tight">
-          {task.title}
-        </h3>
-        <span className={`px-2 py-1 rounded text-xs font-medium ${getPriorityColor(task.priority)} text-white`}>
-          {task.priority}
-        </span>
-      </div>
+      <h3 className="font-bold text-white text-xl mb-3">
+        {task.title}
+      </h3>
       
-      <p className="text-gray-300 text-sm mb-3 line-clamp-2">
+      <p className="text-white/90 text-sm mb-4 leading-relaxed">
         {task.description}
       </p>
       
-      <div className="flex items-center justify-between text-xs text-gray-400">
-        <div className="flex items-center gap-1">
-          <Calendar size={12} />
-          <span>{new Date(task.createdAt).toLocaleDateString('pt-BR')}</span>
-        </div>
+      <div className="flex items-center justify-between">
+        <span className={`px-3 py-1 rounded-full text-xs font-medium ${getPriorityBadgeColor(task.priority)}`}>
+          {task.priority}
+        </span>
         
         {task.tags && task.tags.length > 0 && (
-          <div className="flex items-center gap-1">
-            <Tag size={12} />
-            <span>{task.tags[0]}</span>
-            {task.tags.length > 1 && <span>+{task.tags.length - 1}</span>}
+          <div className="flex gap-1">
+            {task.tags.slice(0, 2).map((tag, index) => (
+              <span
+                key={index}
+                className="px-2 py-1 bg-white/20 text-white/80 rounded text-xs"
+              >
+                {tag}
+              </span>
+            ))}
+            {task.tags.length > 2 && (
+              <span className="px-2 py-1 bg-white/20 text-white/80 rounded text-xs">
+                +{task.tags.length - 2}
+              </span>
+            )}
           </div>
         )}
       </div>
