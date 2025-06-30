@@ -1,57 +1,21 @@
 
 import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Calendar, Tag, Edit, Save, X } from 'lucide-react';
+import { ArrowLeft, Calendar, Tag, Edit, Save, X, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-
-// Simulando dados - em um app real, isso viria de um estado global ou API
-const mockTasks = [
-  {
-    id: '1',
-    title: 'Tablet view',
-    description: 'Interface para exibição em tablets, com layout responsivo e componentes otimizados para telas médias. Precisa considerar orientação portrait e landscape.',
-    priority: 'High',
-    status: 'pending',
-    createdAt: '2024-06-30',
-    tags: ['UI', 'Responsive', 'Tablet']
-  },
-  {
-    id: '2',
-    title: 'Audio recording in note',
-    description: 'Mostrar áudio em uma nota e interface de reprodução para notas com áudio. Implementar controles de play/pause, timeline e visualização de ondas sonoras.',
-    priority: 'High',
-    status: 'pending',
-    createdAt: '2024-06-29',
-    tags: ['Audio', 'Notes', 'Player']
-  },
-  {
-    id: '3',
-    title: 'Mobile view',
-    description: 'Funções para aplicações web responsivas e nativas. Nota: Android e iOS precisarão de ícones únicos de compartilhamento. Implementar gestos nativos e navegação otimizada.',
-    priority: 'Medium',
-    status: 'in-progress',
-    createdAt: '2024-06-28',
-    tags: ['Mobile', 'Responsive', 'Native']
-  },
-  {
-    id: '4',
-    title: 'Audio recording',
-    description: 'Interface para quando está gravando uma nova nota de áudio. Inclui indicadores visuais de gravação, controles de pausa/retomada e preview antes de salvar.',
-    priority: 'Low',
-    status: 'completed',
-    createdAt: '2024-06-27',
-    tags: ['Audio', 'Recording', 'UI']
-  }
-];
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { useTasks } from '@/hooks/useTasks';
+import { toast } from 'sonner';
 
 const TaskDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const { tasks, updateTask, deleteTask } = useTasks();
   const [isEditing, setIsEditing] = useState(false);
 
-  const task = mockTasks.find(t => t.id === id);
+  const task = tasks.find(t => t.id === id);
 
   const [editedTask, setEditedTask] = useState(task || {
     title: '',
@@ -114,14 +78,39 @@ const TaskDetail: React.FC = () => {
   };
 
   const handleSave = () => {
-    // Em um app real, aqui salvaria no estado global ou API
-    console.log('Salvando task:', editedTask);
+    if (!editedTask.title.trim()) {
+      toast.error('O título é obrigatório');
+      return;
+    }
+
+    updateTask(task.id, {
+      title: editedTask.title,
+      description: editedTask.description,
+      priority: editedTask.priority,
+      status: editedTask.status,
+      tags: editedTask.tags
+    });
+    
+    toast.success('Task atualizada com sucesso!');
     setIsEditing(false);
   };
 
   const handleCancel = () => {
     setEditedTask(task);
     setIsEditing(false);
+  };
+
+  const handleDelete = () => {
+    if (window.confirm('Tem certeza que deseja excluir esta task?')) {
+      deleteTask(task.id);
+      toast.success('Task excluída com sucesso!');
+      navigate('/');
+    }
+  };
+
+  const handleTagsChange = (value: string) => {
+    const tags = value.split(',').map(tag => tag.trim()).filter(tag => tag.length > 0);
+    setEditedTask({ ...editedTask, tags });
   };
 
   return (
@@ -139,14 +128,24 @@ const TaskDetail: React.FC = () => {
           </Button>
           
           {!isEditing ? (
-            <Button
-              onClick={() => setIsEditing(true)}
-              size="sm"
-              className="bg-blue-600 hover:bg-blue-700"
-            >
-              <Edit size={16} className="mr-2" />
-              Editar
-            </Button>
+            <div className="flex gap-2">
+              <Button
+                onClick={() => setIsEditing(true)}
+                size="sm"
+                className="bg-blue-600 hover:bg-blue-700"
+              >
+                <Edit size={16} className="mr-2" />
+                Editar
+              </Button>
+              <Button
+                onClick={handleDelete}
+                size="sm"
+                variant="destructive"
+              >
+                <Trash2 size={16} className="mr-2" />
+                Excluir
+              </Button>
+            </div>
           ) : (
             <div className="flex gap-2">
               <Button
@@ -186,16 +185,42 @@ const TaskDetail: React.FC = () => {
             <div className="flex flex-wrap items-center gap-4 mt-4">
               <div className="flex items-center gap-2">
                 <span className="text-gray-400">Status:</span>
-                <span className={`px-3 py-1 rounded-full text-sm font-medium border ${getStatusColor(task.status)}`}>
-                  {getStatusLabel(task.status)}
-                </span>
+                {isEditing ? (
+                  <Select value={editedTask.status} onValueChange={(value: any) => setEditedTask({ ...editedTask, status: value })}>
+                    <SelectTrigger className="w-32 bg-gray-700 border-gray-600">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="pending">Pendente</SelectItem>
+                      <SelectItem value="in-progress">Em Progresso</SelectItem>
+                      <SelectItem value="completed">Concluída</SelectItem>
+                    </SelectContent>
+                  </Select>
+                ) : (
+                  <span className={`px-3 py-1 rounded-full text-sm font-medium border ${getStatusColor(task.status)}`}>
+                    {getStatusLabel(task.status)}
+                  </span>
+                )}
               </div>
               
               <div className="flex items-center gap-2">
                 <span className="text-gray-400">Prioridade:</span>
-                <span className={`px-3 py-1 rounded text-sm font-medium ${getPriorityColor(task.priority)} text-white`}>
-                  {task.priority}
-                </span>
+                {isEditing ? (
+                  <Select value={editedTask.priority} onValueChange={(value: any) => setEditedTask({ ...editedTask, priority: value })}>
+                    <SelectTrigger className="w-24 bg-gray-700 border-gray-600">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="High">High</SelectItem>
+                      <SelectItem value="Medium">Medium</SelectItem>
+                      <SelectItem value="Low">Low</SelectItem>
+                    </SelectContent>
+                  </Select>
+                ) : (
+                  <span className={`px-3 py-1 rounded text-sm font-medium ${getPriorityColor(task.priority)} text-white`}>
+                    {task.priority}
+                  </span>
+                )}
               </div>
               
               <div className="flex items-center gap-2 text-gray-400">
@@ -221,24 +246,35 @@ const TaskDetail: React.FC = () => {
             )}
           </div>
 
-          {task.tags && task.tags.length > 0 && (
-            <div>
-              <h2 className="text-xl font-semibold text-white mb-3 flex items-center gap-2">
-                <Tag size={20} />
-                Tags
-              </h2>
+          <div>
+            <h2 className="text-xl font-semibold text-white mb-3 flex items-center gap-2">
+              <Tag size={20} />
+              Tags
+            </h2>
+            {isEditing ? (
+              <Input
+                value={editedTask.tags?.join(', ') || ''}
+                onChange={(e) => handleTagsChange(e.target.value)}
+                className="bg-gray-700 border-gray-600 text-white"
+                placeholder="Separe as tags por vírgula"
+              />
+            ) : (
               <div className="flex flex-wrap gap-2">
-                {task.tags.map((tag, index) => (
-                  <span
-                    key={index}
-                    className="px-3 py-1 bg-blue-600/20 text-blue-300 rounded-full text-sm border border-blue-600/30"
-                  >
-                    {tag}
-                  </span>
-                ))}
+                {task.tags && task.tags.length > 0 ? (
+                  task.tags.map((tag, index) => (
+                    <span
+                      key={index}
+                      className="px-3 py-1 bg-blue-600/20 text-blue-300 rounded-full text-sm border border-blue-600/30"
+                    >
+                      {tag}
+                    </span>
+                  ))
+                ) : (
+                  <span className="text-gray-400">Nenhuma tag</span>
+                )}
               </div>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </div>
     </div>
