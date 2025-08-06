@@ -23,10 +23,8 @@ fi
 
 echo "📋 Secrets necessários para o projeto:"
 echo ""
-echo "1. VERCEL_TOKEN"
-echo "2. VERCEL_ORG_ID" 
-echo "3. VERCEL_PROJECT_ID"
-echo "4. SNYK_TOKEN (opcional)"
+echo "1. VERCEL_TOKEN (obrigatório)"
+echo "2. SNYK_TOKEN (opcional)"
 echo ""
 
 read -p "Deseja configurar os secrets agora? (y/n): " -n 1 -r
@@ -46,38 +44,9 @@ if [[ $REPLY =~ ^[Yy]$ ]]; then
     if [ ! -z "$VERCEL_TOKEN" ]; then
         gh secret set VERCEL_TOKEN --body "$VERCEL_TOKEN"
         echo "✅ VERCEL_TOKEN configurado"
+        echo "ℹ️ Com a nova implementação, só precisa do VERCEL_TOKEN!"
     else
         echo "❌ VERCEL_TOKEN não foi fornecido"
-    fi
-    
-    echo ""
-    
-    # VERCEL_ORG_ID
-    echo "2️⃣ Configurando VERCEL_ORG_ID..."
-    echo "Acesse: https://vercel.com/account"
-    echo "Vá em Settings > General e copie o Team ID:"
-    read VERCEL_ORG_ID
-    
-    if [ ! -z "$VERCEL_ORG_ID" ]; then
-        gh secret set VERCEL_ORG_ID --body "$VERCEL_ORG_ID"
-        echo "✅ VERCEL_ORG_ID configurado"
-    else
-        echo "❌ VERCEL_ORG_ID não foi fornecido"
-    fi
-    
-    echo ""
-    
-    # VERCEL_PROJECT_ID
-    echo "3️⃣ Configurando VERCEL_PROJECT_ID..."
-    echo "Acesse seu projeto no Vercel Dashboard"
-    echo "Vá em Settings > General e copie o Project ID:"
-    read VERCEL_PROJECT_ID
-    
-    if [ ! -z "$VERCEL_PROJECT_ID" ]; then
-        gh secret set VERCEL_PROJECT_ID --body "$VERCEL_PROJECT_ID"
-        echo "✅ VERCEL_PROJECT_ID configurado"
-    else
-        echo "❌ VERCEL_PROJECT_ID não foi fornecido"
     fi
     
     echo ""
@@ -87,7 +56,7 @@ if [[ $REPLY =~ ^[Yy]$ ]]; then
     echo ""
     
     if [[ $REPLY =~ ^[Yy]$ ]]; then
-        echo "4️⃣ Configurando SNYK_TOKEN..."
+        echo "2️⃣ Configurando SNYK_TOKEN..."
         echo "Acesse: https://app.snyk.io/account"
         echo "Vá em Account Settings > Auth Token e cole aqui:"
         read -s SNYK_TOKEN

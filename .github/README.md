@@ -17,17 +17,7 @@ Acesse [Settings > Secrets and variables > Actions](https://github.com/settings/
   3. Dê um nome como "GitHub Actions"
   4. Copie o token gerado
 
-#### `VERCEL_ORG_ID`
-- **Como obter**:
-  1. Acesse [Vercel Dashboard](https://vercel.com/account)
-  2. Vá em "Settings" > "General"
-  3. Copie o "Team ID" (Organization ID)
-
-#### `VERCEL_PROJECT_ID`
-- **Como obter**:
-  1. Acesse seu projeto no Vercel Dashboard
-  2. Vá em "Settings" > "General"
-  3. Copie o "Project ID"
+**Nota**: Com a nova implementação usando Vercel CLI, você só precisa do `VERCEL_TOKEN`. Os IDs de organização e projeto são detectados automaticamente.
 
 ### 2. Secret Opcional (Snyk)
 
