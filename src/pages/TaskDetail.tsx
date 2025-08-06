@@ -18,11 +18,13 @@ const TaskDetail: React.FC = () => {
 
   const task = tasks.find(t => t.id === id);
 
-  const [editedTask, setEditedTask] = useState(task || {
+  const [editedTask, setEditedTask] = useState<Task>(task || {
+    id: '',
     title: '',
     description: '',
-    priority: 'Medium' as const,
-    status: 'pending' as const,
+    priority: 'Medium',
+    status: 'pending',
+    createdAt: '',
     tags: []
   });
 
