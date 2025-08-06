@@ -5,7 +5,8 @@ Este guia explica como configurar e usar a pipeline CI/CD criada para o projeto 
 ## 📋 O que foi criado
 
 ### 1. **GitHub Actions Workflows**
-- `.github/workflows/ci-cd.yml` - Pipeline principal
+- `.github/workflows/ci-cd.yml` - Pipeline principal (qualidade de código)
+- `.github/workflows/tests.yml` - Pipeline de testes (pronta para quando implementar)
 - `.github/workflows/security.yml` - Verificações de segurança
 - `.github/dependabot.yml` - Atualização automática de dependências
 
@@ -13,6 +14,7 @@ Este guia explica como configurar e usar a pipeline CI/CD criada para o projeto 
 - `vercel.json` - Configuração específica do Vercel
 - Headers de segurança
 - Cache otimizado para assets
+- **Deploy automático**: Vercel faz deploy automaticamente quando você faz push
 
 ### 3. **Scripts e Documentação**
 - `scripts/setup-github-secrets.sh` - Script para configurar secrets
@@ -21,27 +23,22 @@ Este guia explica como configurar e usar a pipeline CI/CD criada para o projeto 
 
 ## 🔧 Como configurar
 
-### Passo 1: Configurar Secrets do GitHub
+### Passo 1: Verificar se o Vercel está conectado
 
-#### Opção A: Usando o script (Recomendado)
-```bash
-# Execute o script de configuração
-./scripts/setup-github-secrets.sh
-```
+1. Acesse [Vercel Dashboard](https://vercel.com/dashboard)
+2. Verifique se seu repositório GitHub está conectado
+3. Se não estiver, clique em "Import Project" e conecte
 
-#### Opção B: Configuração manual
-1. Acesse seu repositório no GitHub
-2. Vá em **Settings** > **Secrets and variables** > **Actions**
-3. Adicione os seguintes secrets:
+### Passo 2: Configurar Secrets (Opcional)
 
+**Nota**: Como o Vercel já faz deploy automático, você só precisa configurar secrets se quiser usar o Snyk para segurança.
+
+#### Para Snyk (Opcional):
 | Secret | Como obter |
 |--------|------------|
-| `VERCEL_TOKEN` | [Vercel Tokens](https://vercel.com/account/tokens) |
-| `VERCEL_ORG_ID` | Vercel Dashboard > Account > Settings > General > Team ID |
-| `VERCEL_PROJECT_ID` | Vercel Dashboard > Projeto > Settings > General > Project ID |
 | `SNYK_TOKEN` | [Snyk Dashboard](https://app.snyk.io/account) (opcional) |
 
-### Passo 2: Verificar configuração
+### Passo 3: Verificar configuração
 ```bash
 # Teste o build localmente
 npm run build
@@ -77,15 +74,10 @@ npx tsc --noEmit
 - ✅ Scan com Snyk (opcional)
 - ✅ Verificação de dependências desatualizadas
 
-#### 3. **Deploy to Production** (Apenas na `main`)
-- ✅ Deploy automático para Vercel
-- ✅ Apenas após Quality e Security passarem
-- ✅ Deploy em produção
-
-#### 4. **Preview Deploy** (Apenas em PRs)
-- ✅ Deploy de preview no Vercel
-- ✅ Comentário automático no PR com URL
-- ✅ Permite testar mudanças antes do merge
+#### 3. **Build Success** (Apenas na `main`)
+- ✅ Notifica que o código passou em todas as verificações
+- ✅ Vercel faz deploy automaticamente após o push
+- ✅ Sem duplicação de esforços
 
 ## 🔄 Fluxo de trabalho
 
