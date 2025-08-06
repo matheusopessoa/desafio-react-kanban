@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useTasks } from '@/hooks/useTasks';
+import { Task } from '@/types/task';
 import { toast } from 'sonner';
 
 const TaskDetail: React.FC = () => {
@@ -17,11 +18,13 @@ const TaskDetail: React.FC = () => {
 
   const task = tasks.find(t => t.id === id);
 
-  const [editedTask, setEditedTask] = useState(task || {
+  const [editedTask, setEditedTask] = useState<Task>(task || {
+    id: '',
     title: '',
     description: '',
-    priority: 'Medium' as const,
-    status: 'pending' as const,
+    priority: 'Medium',
+    status: 'pending',
+    createdAt: '',
     tags: []
   });
 
@@ -104,7 +107,7 @@ const TaskDetail: React.FC = () => {
           <div className="flex items-center gap-3">
             {/* Status Dropdown */}
             {isEditing ? (
-              <Select value={editedTask.status} onValueChange={(value: any) => setEditedTask({ ...editedTask, status: value })}>
+              <Select value={editedTask.status} onValueChange={(value: string) => setEditedTask({ ...editedTask, status: value as Task['status'] })}>
                 <SelectTrigger className="w-32 bg-gray-800 border-gray-700 text-white">
                   <SelectValue />
                 </SelectTrigger>
@@ -115,7 +118,7 @@ const TaskDetail: React.FC = () => {
                 </SelectContent>
               </Select>
             ) : (
-              <Select value={task.status} onValueChange={(value: any) => updateTask(task.id, { status: value })}>
+              <Select value={task.status} onValueChange={(value: string) => updateTask(task.id, { status: value as Task['status'] })}>
                 <SelectTrigger className="w-32 bg-gray-800 border-gray-700 text-white">
                   <SelectValue placeholder="Status" />
                 </SelectTrigger>
@@ -188,7 +191,7 @@ const TaskDetail: React.FC = () => {
           <div className="grid grid-cols-2 gap-6">
             <div>
               <h3 className="text-lg font-medium text-white mb-3">Prioridade</h3>
-              <Select value={editedTask.priority} onValueChange={(value: any) => setEditedTask({ ...editedTask, priority: value })}>
+              <Select value={editedTask.priority} onValueChange={(value: string) => setEditedTask({ ...editedTask, priority: value as Task['priority'] })}>
                 <SelectTrigger className="bg-gray-800 border-gray-700 text-white">
                   <SelectValue />
                 </SelectTrigger>
