@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
 import { DragDropContext, DropResult } from '@hello-pangea/dnd';
-import { Column } from '@/types/task';
+import { Column, Task } from '@/types/task';
 import KanbanColumn from './KanbanColumn';
 import TaskModal from './TaskModal';
 import { Search, Plus } from 'lucide-react';
@@ -57,7 +57,7 @@ const KanbanBoard: React.FC = () => {
     setIsModalOpen(true);
   };
 
-  const handleSaveTask = (taskData: any) => {
+  const handleSaveTask = (taskData: Omit<Task, 'id' | 'createdAt'>) => {
     addTask(taskData);
   };
 
